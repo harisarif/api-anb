@@ -105,7 +105,7 @@
         </div>
 
         <nav class="nav">
-            <div class="nav-label">Managess</div>
+            <div class="nav-label">Manage</div>
             <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a>
             <span class="item">Properties <span class="soon">Soon</span></span>
             <span class="item">Enquiries <span class="soon">Soon</span></span>
