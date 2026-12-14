@@ -84,6 +84,78 @@
     }
     .topbar h1 { font-size: 28px; }
     .topbar .date { color: var(--muted); font-size: 13px; }
+    .topbar-right { display: flex; align-items: center; gap: 18px; }
+
+    .flash {
+        background: #EEF3EA;
+        color: #2F5A2A;
+        border-left: 3px solid #5B8A4F;
+        padding: 11px 14px;
+        border-radius: 4px;
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    /* Shared admin building blocks */
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-navy:hover { background: #1B2F55; }
+    .btn-ghost {
+        background: transparent;
+        color: var(--navy);
+        border: 1px solid var(--line);
+    }
+    .btn-ghost:hover { border-color: var(--navy); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+    .card {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+    }
+
+    .field { margin-bottom: 18px; }
+    .field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+    }
+    .field .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .field input[type=text],
+    .field input[type=search],
+    .field input[type=datetime-local],
+    .field select,
+    .field textarea {
+        width: 100%;
+        font: inherit;
+        color: var(--navy);
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 11px 13px;
+        outline: none;
+    }
+    .field textarea { resize: vertical; min-height: 90px; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(201,162,103,.22);
+    }
+    .field-error { color: #A13A26; font-size: 13px; margin-top: 6px; }
+
+    .pill {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 4px 9px;
+        border-radius: 999px;
+    }
+    .pill-live { background: rgba(201,162,103,.18); color: #7A5A28; }
+    .pill-draft { background: rgba(14,30,58,.07); color: var(--muted); }
+    .pill-scheduled { background: rgba(14,30,58,.9); color: var(--gold-light); }
 
     @media (max-width: 860px) {
         .shell { grid-template-columns: 1fr; }
@@ -107,6 +179,7 @@
         <nav class="nav">
             <div class="nav-label">Manage</div>
             <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a>
+            <a href="{{ route('admin.blogs.index') }}" class="{{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}">Blogs</a>
             <span class="item">Properties <span class="soon">Soon</span></span>
             <span class="item">Enquiries <span class="soon">Soon</span></span>
             <span class="item">Agents <span class="soon">Soon</span></span>
@@ -126,8 +199,15 @@
     <main class="main">
         <div class="topbar">
             <h1>@yield('heading')</h1>
-            <div class="date">{{ now()->format('l, j F Y') }}</div>
+            <div class="topbar-right">
+                @yield('actions')
+                <div class="date">{{ now()->format('l, j F Y') }}</div>
+            </div>
         </div>
+
+        @if (session('status'))
+            <div class="flash">{{ session('status') }}</div>
+        @endif
 
         @yield('content')
     </main>

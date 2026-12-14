@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 // Opening the site shows the admin login page.
@@ -13,6 +15,10 @@ Route::middleware('guest')->group(function () {
 
 // Everything below needs a logged-in admin.
 Route::middleware('auth')->group(function () {
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::resource('blogs', BlogController::class)->except('show');
+    });
 });

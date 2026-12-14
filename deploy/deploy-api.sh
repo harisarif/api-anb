@@ -9,6 +9,7 @@ cd /var/www/anb-api
 git pull
 composer install --no-dev --optimize-autoloader --no-interaction
 php artisan migrate --force
+[ -L public/storage ] || php artisan storage:link
 php artisan optimize:clear
 php artisan optimize
 chown -R www-data:www-data storage bootstrap/cache

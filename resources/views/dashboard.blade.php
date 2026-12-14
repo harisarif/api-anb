@@ -51,10 +51,16 @@
 @section('content')
     <section class="hello">
         <h2>Welcome back, {{ auth()->user()->name }}</h2>
-        <p>The admin panel is live. Property listings, enquiries and agents will show up here as each section is added.</p>
+        <p>Blogs are ready to use. Property listings, enquiries and agents will show up here as each section is added.</p>
     </section>
 
     <section class="tiles">
+        <a class="tile" href="{{ route('admin.blogs.index') }}" style="text-decoration:none">
+            <div class="label">Blog posts</div>
+            <div class="value">{{ $blogCount }}</div>
+            <div class="note">{{ $publishedCount }} live on the website</div>
+            <div class="bar"></div>
+        </a>
         <div class="tile">
             <div class="label">Properties</div>
             <div class="value">&mdash;</div>
@@ -63,12 +69,6 @@
         </div>
         <div class="tile">
             <div class="label">Enquiries</div>
-            <div class="value">&mdash;</div>
-            <div class="note">Section not added yet</div>
-            <div class="bar"></div>
-        </div>
-        <div class="tile">
-            <div class="label">Agents</div>
             <div class="value">&mdash;</div>
             <div class="note">Section not added yet</div>
             <div class="bar"></div>
