@@ -24,10 +24,10 @@ Owner contact fields and admin notes are **never** returned by the public API.
 | field | rules |
 |---|---|
 | owner_name | required |
-| owner_phone | required |
-| owner_email | optional, email |
+| owner_phone | phone or email required |
+| owner_email | phone or email required |
 | purpose | required: `sale` or `rent` |
-| type | required: apartment, villa, townhouse, penthouse, land, office, retail, other |
+| type | required: apartment, villa, townhouse, penthouse, offplan, land, office, retail, other |
 | location | required, e.g. "Dubai Marina" |
 | bedrooms | optional, 0 = studio |
 | bathrooms, area_sqft, price | optional numbers |

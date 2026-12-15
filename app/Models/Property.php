@@ -26,6 +26,7 @@ class Property extends Model
         'villa' => 'Villa',
         'townhouse' => 'Townhouse',
         'penthouse' => 'Penthouse',
+        'offplan' => 'Off-plan unit',
         'land' => 'Land / plot',
         'office' => 'Office',
         'retail' => 'Shop / retail',

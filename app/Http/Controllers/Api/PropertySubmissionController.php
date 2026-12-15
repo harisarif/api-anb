@@ -29,8 +29,8 @@ class PropertySubmissionController extends Controller
 
         $data = $request->validate([
             'owner_name' => ['required', 'string', 'max:120'],
-            'owner_phone' => ['required', 'string', 'max:40', 'regex:/^[0-9+()\-\s]{6,40}$/'],
-            'owner_email' => ['nullable', 'email', 'max:190'],
+            'owner_phone' => ['nullable', 'required_without:owner_email', 'string', 'max:40', 'regex:/^[0-9+()\-\s]{6,40}$/'],
+            'owner_email' => ['nullable', 'required_without:owner_phone', 'email', 'max:190'],
             'purpose' => ['required', Rule::in(array_keys(Property::PURPOSES))],
             'type' => ['required', Rule::in(array_keys(Property::TYPES))],
             'location' => ['required', 'string', 'max:150'],
@@ -43,6 +43,8 @@ class PropertySubmissionController extends Controller
             'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
             'owner_phone.regex' => 'Please enter a valid phone number.',
+            'owner_phone.required_without' => 'Add a phone number or email so we can reach you.',
+            'owner_email.required_without' => 'Add a phone number or email so we can reach you.',
             'photos.max' => "You can attach up to {$max} photos.",
             'photos.*.max' => 'Each photo must be 5 MB or smaller.',
             'photos.*.image' => 'Photos must be JPG, PNG or WebP images.',
@@ -61,7 +63,7 @@ class PropertySubmissionController extends Controller
             'area_sqft' => $data['area_sqft'] ?? null,
             'price' => $data['price'] ?? null,
             'owner_name' => $data['owner_name'],
-            'owner_phone' => $data['owner_phone'],
+            'owner_phone' => $data['owner_phone'] ?? null,
             'owner_email' => $data['owner_email'] ?? null,
             'owner_notes' => $data['message'] ?? null,
             'status' => 'pending',
@@ -94,7 +96,7 @@ class PropertySubmissionController extends Controller
             'Price: '.($property->priceLabel() ?? 'not given'),
             '',
             'Owner: '.$property->owner_name,
-            'Phone: '.$property->owner_phone,
+            'Phone: '.($property->owner_phone ?: 'not given'),
             'Email: '.($property->owner_email ?: 'not given'),
             '',
             'Review it here: '.route('admin.properties.edit', $property),
