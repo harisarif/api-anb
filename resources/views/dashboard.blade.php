@@ -51,7 +51,7 @@
 @section('content')
     <section class="hello">
         <h2>Welcome back, {{ auth()->user()->name }}</h2>
-        <p>Blogs are ready to use. Property listings, enquiries and agents will show up here as each section is added.</p>
+        <p>Review listing requests from property owners, manage live properties and publish blog posts from here.</p>
     </section>
 
     <section class="tiles">
@@ -61,12 +61,18 @@
             <div class="note">{{ $publishedCount }} live on the website</div>
             <div class="bar"></div>
         </a>
-        <div class="tile">
-            <div class="label">Properties</div>
-            <div class="value">&mdash;</div>
-            <div class="note">Section not added yet</div>
+        <a class="tile" href="{{ route('admin.properties.index', ['status' => 'pending']) }}" style="text-decoration:none">
+            <div class="label">Listing requests</div>
+            <div class="value">{{ $pendingProperties }}</div>
+            <div class="note">{{ $pendingProperties ? 'Waiting for your review' : 'All caught up' }}</div>
             <div class="bar"></div>
-        </div>
+        </a>
+        <a class="tile" href="{{ route('admin.properties.index', ['status' => 'published']) }}" style="text-decoration:none">
+            <div class="label">Properties live</div>
+            <div class="value">{{ $liveProperties }}</div>
+            <div class="note">Shown on the website</div>
+            <div class="bar"></div>
+        </a>
         <div class="tile">
             <div class="label">Enquiries</div>
             <div class="value">&mdash;</div>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
@@ -20,5 +21,9 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('blogs', BlogController::class)->except('show');
+
+        Route::resource('properties', PropertyController::class)->except('show');
+        Route::patch('properties/{property}/approve', [PropertyController::class, 'approve'])->name('properties.approve');
+        Route::patch('properties/{property}/reject', [PropertyController::class, 'reject'])->name('properties.reject');
     });
 });

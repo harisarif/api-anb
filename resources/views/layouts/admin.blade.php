@@ -43,6 +43,18 @@
         color: var(--white);
     }
     .nav span.item { color: rgba(255,255,255,.4); cursor: default; }
+    .badge {
+        min-width: 22px;
+        height: 22px;
+        padding: 0 7px;
+        border-radius: 999px;
+        background: var(--gold);
+        color: var(--navy);
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-grid;
+        place-items: center;
+    }
     .soon {
         font-size: 10px;
         letter-spacing: 0.14em;
@@ -179,8 +191,14 @@
         <nav class="nav">
             <div class="nav-label">Manage</div>
             <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a>
+            @php($pendingListings = \App\Models\Property::where('status', 'pending')->count())
+            <a href="{{ route('admin.properties.index') }}" class="{{ request()->routeIs('admin.properties.*') ? 'active' : '' }}">
+                Properties
+                @if ($pendingListings)
+                    <span class="badge" title="{{ $pendingListings }} waiting for review">{{ $pendingListings }}</span>
+                @endif
+            </a>
             <a href="{{ route('admin.blogs.index') }}" class="{{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}">Blogs</a>
-            <span class="item">Properties <span class="soon">Soon</span></span>
             <span class="item">Enquiries <span class="soon">Soon</span></span>
             <span class="item">Agents <span class="soon">Soon</span></span>
             <span class="item">Settings <span class="soon">Soon</span></span>
