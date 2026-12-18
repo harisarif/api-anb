@@ -179,6 +179,8 @@
                                     <div class="p-sub">
                                         {{ $p->purposeLabel() }} · {{ $p->typeLabel() }} · {{ $p->location }}
                                         @if ($p->bedroomsLabel()) · {{ $p->bedroomsLabel() }} @endif
+                                        @if ($p->isOffplan() && $p->developer) · {{ $p->developer }} @endif
+                                        @if ($p->isOffplan() && $p->handover) · Handover {{ $p->handover }} @endif
                                         · {{ $p->images->count() }} {{ \Illuminate\Support\Str::plural('photo', $p->images->count()) }}
                                     </div>
                                 </td>

@@ -17,6 +17,7 @@ class Property extends Model
     ];
 
     public const PURPOSES = [
+        'offplan' => 'Off-plan',
         'sale' => 'For sale',
         'rent' => 'For rent',
     ];
@@ -26,7 +27,6 @@ class Property extends Model
         'villa' => 'Villa',
         'townhouse' => 'Townhouse',
         'penthouse' => 'Penthouse',
-        'offplan' => 'Off-plan unit',
         'land' => 'Land / plot',
         'office' => 'Office',
         'retail' => 'Shop / retail',
@@ -36,6 +36,7 @@ class Property extends Model
     protected $fillable = [
         'title', 'slug', 'purpose', 'type', 'location', 'address', 'price',
         'bedrooms', 'bathrooms', 'area_sqft', 'description', 'permit_number', 'featured',
+        'developer', 'handover', 'payment_plan',
         'status', 'source', 'published_at',
         'owner_name', 'owner_phone', 'owner_email', 'owner_notes', 'admin_notes',
     ];
@@ -55,6 +56,11 @@ class Property extends Model
     public function images(): HasMany
     {
         return $this->hasMany(PropertyImage::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function isOffplan(): bool
+    {
+        return $this->purpose === 'offplan';
     }
 
     public function scopePublished(Builder $query): Builder
@@ -97,7 +103,9 @@ class Property extends Model
             return null;
         }
 
-        return 'AED '.number_format($this->price).($this->purpose === 'rent' ? ' / year' : '');
+        $prefix = $this->purpose === 'offplan' ? 'From AED ' : 'AED ';
+
+        return $prefix.number_format($this->price).($this->purpose === 'rent' ? ' / year' : '');
     }
 
     /** e.g. "2 bed apartment in Dubai Marina" — used when the owner form has no title. */
@@ -111,6 +119,10 @@ class Property extends Model
             (int) $beds === 0 => 'Studio '.$type,
             default => ((int) $beds).' bed '.$type,
         };
+
+        if (($data['purpose'] ?? null) === 'offplan') {
+            $lead = 'Off-plan '.lcfirst($lead);
+        }
 
         return Str::limit($lead.' in '.trim($data['location']), 190, '');
     }

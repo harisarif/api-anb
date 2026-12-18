@@ -175,7 +175,7 @@
                             </select>
                         </div>
                         <div class="field">
-                            <label for="type">Property type</label>
+                            <label for="type" id="type-label">Property type</label>
                             <select id="type" name="type">
                                 @foreach (\App\Models\Property::TYPES as $key => $label)
                                     <option value="{{ $key }}" @selected(old('type', $property->type) === $key)>{{ $label }}</option>
@@ -200,10 +200,10 @@
 
                     <div class="grid4">
                         <div class="field">
-                            <label for="price">Price (AED)</label>
+                            <label for="price" id="price-label">Price (AED)</label>
                             <input id="price" type="number" name="price" min="0" step="1"
                                    value="{{ old('price', $property->price) }}">
-                            <div class="hint">Yearly rent for rentals</div>
+                            <div class="hint" id="price-hint">Yearly rent for rentals</div>
                             @error('price') <div class="field-error">{{ $message }}</div> @enderror
                         </div>
                         <div class="field">
@@ -242,6 +242,28 @@
                         <label for="slug">URL slug</label>
                         <input id="slug" type="text" name="slug" maxlength="200"
                                value="{{ old('slug', $property->slug) }}" placeholder="leave blank to make it from the title">
+                    </div>
+                </div>
+
+                <div class="card panel" id="offplan-box">
+                    <h3>Off-plan details</h3>
+                    <div class="grid2">
+                        <div class="field">
+                            <label for="developer">Developer</label>
+                            <input id="developer" type="text" name="developer" maxlength="120"
+                                   value="{{ old('developer', $property->developer) }}" placeholder="e.g. Emaar">
+                        </div>
+                        <div class="field">
+                            <label for="handover">Handover</label>
+                            <input id="handover" type="text" name="handover" maxlength="40"
+                                   value="{{ old('handover', $property->handover) }}" placeholder="e.g. Q4 2028">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="payment_plan">Payment plan</label>
+                        <input id="payment_plan" type="text" name="payment_plan" maxlength="120"
+                               value="{{ old('payment_plan', $property->payment_plan) }}" placeholder="e.g. 60/40, or 20% down then 1% monthly">
+                        <div class="hint">Off-plan listings show under the Off-plan tab on the website, with the price shown as "From AED ...".</div>
                     </div>
                 </div>
 
@@ -353,6 +375,24 @@
     </form>
 
     <script>
+        // Off-plan: show the "Off-plan details" box and adjust labels.
+        (function () {
+            var purpose = document.getElementById('purpose');
+            var box = document.getElementById('offplan-box');
+            var typeLabel = document.getElementById('type-label');
+            var priceLabel = document.getElementById('price-label');
+            var priceHint = document.getElementById('price-hint');
+            function toggle() {
+                var v = purpose.value;
+                box.style.display = v === 'offplan' ? '' : 'none';
+                typeLabel.textContent = v === 'offplan' ? 'Unit type' : 'Property type';
+                priceLabel.textContent = v === 'offplan' ? 'Starting price (AED)' : v === 'rent' ? 'Rent / year (AED)' : 'Price (AED)';
+                priceHint.textContent = v === 'offplan' ? 'Shown as "From AED ..."' : v === 'rent' ? 'Yearly rent' : '';
+            }
+            purpose.addEventListener('change', toggle);
+            toggle();
+        })();
+
         // Preview newly chosen photos before saving.
         document.getElementById('photos').addEventListener('change', function () {
             var box = document.getElementById('new-previews');

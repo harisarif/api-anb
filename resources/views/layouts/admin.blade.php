@@ -13,7 +13,7 @@
         padding: 28px 18px 20px;
         position: sticky;
         top: 0;
-        /* height: 100vh; */
+        height: 100vh;
     }
     .side .wordmark { font-size: 40px; padding: 0 10px; margin-bottom: 40px; }
 

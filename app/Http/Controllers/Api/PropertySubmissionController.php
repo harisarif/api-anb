@@ -32,7 +32,7 @@ class PropertySubmissionController extends Controller
             'owner_phone' => ['nullable', 'required_without:owner_email', 'string', 'max:40', 'regex:/^[0-9+()\-\s]{6,40}$/'],
             'owner_email' => ['nullable', 'required_without:owner_phone', 'email', 'max:190'],
             'purpose' => ['required', Rule::in(array_keys(Property::PURPOSES))],
-            'type' => ['required', Rule::in(array_keys(Property::TYPES))],
+            'type' => ['required', Rule::in([...array_keys(Property::TYPES), 'offplan'])], // 'offplan' = older website form
             'location' => ['required', 'string', 'max:150'],
             'bedrooms' => ['nullable', 'integer', 'min:0', 'max:50'],
             'bathrooms' => ['nullable', 'integer', 'min:0', 'max:50'],
@@ -49,6 +49,12 @@ class PropertySubmissionController extends Controller
             'photos.*.max' => 'Each photo must be 5 MB or smaller.',
             'photos.*.image' => 'Photos must be JPG, PNG or WebP images.',
         ]);
+
+        // Older website form sent off-plan as a type; newer one sends it as the purpose.
+        if ($data['type'] === 'offplan') {
+            $data['purpose'] = 'offplan';
+            $data['type'] = 'other';
+        }
 
         $title = Property::makeTitle($data);
 
@@ -99,7 +105,8 @@ class PropertySubmissionController extends Controller
             'Phone: '.($property->owner_phone ?: 'not given'),
             'Email: '.($property->owner_email ?: 'not given'),
             '',
-            'Review it here: '.route('admin.properties.edit', $property),
+            'Reference: ANB-'.str_pad((string) $property->id, 5, '0', STR_PAD_LEFT),
+            'You can find it in the admin panel under Properties > Requests.',
         ];
 
         try {

@@ -26,8 +26,8 @@ Owner contact fields and admin notes are **never** returned by the public API.
 | owner_name | required |
 | owner_phone | phone or email required |
 | owner_email | phone or email required |
-| purpose | required: `sale` or `rent` |
-| type | required: apartment, villa, townhouse, penthouse, offplan, land, office, retail, other |
+| purpose | required: `offplan`, `sale` or `rent` |
+| type | required: apartment, villa, townhouse, penthouse, land, office, retail, other |
 | location | required, e.g. "Dubai Marina" |
 | bedrooms | optional, 0 = studio |
 | bathrooms, area_sqft, price | optional numbers |
@@ -55,3 +55,10 @@ New: `app/Models/Property.php`, `app/Models/PropertyImage.php`, `app/Support/Pro
 
 Changed: `routes/api.php`, `routes/web.php`, `app/Http/Controllers/DashboardController.php`,
 `resources/views/layouts/admin.blade.php`, `resources/views/dashboard.blade.php`
+
+## Off-plan projects (added 18 Dec)
+Set **Purpose** to **Off-plan** (Property type is then the unit type) and fill in the
+**Off-plan details** box (developer, handover, payment plan). Rows saved earlier with type
+"offplan" are converted by the migration.
+The price shows as "From AED ...". API fields: `developer`, `handover`, `payment_plan`.
+Migration: `2026_12_18_000000_add_offplan_fields_to_properties.php`.
