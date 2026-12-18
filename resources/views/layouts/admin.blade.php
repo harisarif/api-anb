@@ -13,6 +13,7 @@
         padding: 28px 18px 20px;
         position: sticky;
         top: 0;
+        height: 100vh;
     }
     .side .wordmark { font-size: 40px; padding: 0 10px; margin-bottom: 40px; }
 
@@ -199,8 +200,8 @@
             </a>
             <a href="{{ route('admin.blogs.index') }}" class="{{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}">Blogs</a>
             <span class="item">Enquiries <span class="soon">Soon</span></span>
-            <!-- <span class="item">Agents <span class="soon">Soon</span></span>
-            <span class="item">Settings <span class="soon">Soon</span></span> -->
+            <span class="item">Agents <span class="soon">Soon</span></span>
+            <span class="item">Settings <span class="soon">Soon</span></span>
         </nav>
 
         <div class="me">

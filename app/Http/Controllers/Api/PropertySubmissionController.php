@@ -38,7 +38,8 @@ class PropertySubmissionController extends Controller
             'bathrooms' => ['nullable', 'integer', 'min:0', 'max:50'],
             'area_sqft' => ['nullable', 'integer', 'min:0', 'max:10000000'],
             'price' => ['nullable', 'integer', 'min:0', 'max:99999999999'],
-            'message' => ['nullable', 'string', 'max:5000'],
+            'message' => ['nullable', 'string', 'max:5000'],     // private, for the admin
+            'description' => ['nullable', 'string', 'max:5000'], // the owner's own words, shown on the site once approved
             'photos' => ['nullable', 'array', "max:{$max}"],
             'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
@@ -72,6 +73,7 @@ class PropertySubmissionController extends Controller
             'owner_phone' => $data['owner_phone'] ?? null,
             'owner_email' => $data['owner_email'] ?? null,
             'owner_notes' => $data['message'] ?? null,
+            'description' => $data['description'] ?? null,
             'status' => 'pending',
             'source' => 'website',
         ]);

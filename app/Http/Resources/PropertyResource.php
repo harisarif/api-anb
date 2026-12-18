@@ -34,7 +34,7 @@ class PropertyResource extends JsonResource
             'payment_plan' => $this->payment_plan,
             'cover_image_url' => $this->whenLoaded('images', fn () => $this->coverUrl()),
             'images' => $this->whenLoaded('images', fn () => $this->images->map->url()->values()),
-            'description' => $this->when($request->routeIs('api.properties.show'), $this->description),
+            'description' => $this->description,
             'address' => $this->when($request->routeIs('api.properties.show'), $this->address),
             'published_at' => $this->published_at?->toIso8601String(),
         ];

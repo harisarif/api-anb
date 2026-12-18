@@ -31,7 +31,8 @@ Owner contact fields and admin notes are **never** returned by the public API.
 | location | required, e.g. "Dubai Marina" |
 | bedrooms | optional, 0 = studio |
 | bathrooms, area_sqft, price | optional numbers |
-| message | optional text |
+| message | optional text, private (admin only) |
+| description | optional text, becomes the public description |
 | photos[] | optional, up to 10 images, 5 MB each |
 | website | hidden spam trap — leave empty |
 
@@ -44,7 +45,7 @@ Filters: `purpose`, `type`, `location`, `min_beds`, `min_price`, `max_price`, `f
 `sort=newest|price_asc|price_desc`, `page`, `per_page` (max 50). Featured first, then newest.
 
 ### GET /api/properties/{slug}
-One published property with `description`, `address` and all `images`.
+One published property with `address` and all `images`. `description` is included in both endpoints.
 
 ## Files
 New: `app/Models/Property.php`, `app/Models/PropertyImage.php`, `app/Support/PropertyPhotos.php`,
