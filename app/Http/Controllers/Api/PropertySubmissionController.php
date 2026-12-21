@@ -81,11 +81,77 @@ class PropertySubmissionController extends Controller
         PropertyPhotos::add($property, $request->file('photos', []));
 
         $this->notifyAdmin($property);
+        $this->confirmToOwner($property);
 
         return response()->json([
             'message' => $thanks,
-            'reference' => 'ANB-'.str_pad((string) $property->id, 5, '0', STR_PAD_LEFT),
+            'reference' => $this->reference($property),
         ], 201);
+    }
+
+    private function reference(Property $property): string
+    {
+        return 'ANB-'.str_pad((string) $property->id, 5, '0', STR_PAD_LEFT);
+    }
+
+    /** Plain confirmation email to the owner, only if they gave an email address. */
+    private function confirmToOwner(Property $property): void
+    {
+        if (! $property->owner_email) {
+            return;
+        }
+
+        $firstName = trim(explode(' ', (string) $property->owner_name)[0]) ?: 'there';
+        $reference = $this->reference($property);
+
+        $next = match ($property->purpose) {
+            'offplan' => 'One of our agents will call you to talk through your off-plan unit, the payment plan and resale options.',
+            'rent' => 'One of our agents will call you to arrange a valuation and talk through the rental.',
+            default => 'One of our agents will call you to arrange a valuation.',
+        };
+
+        $photos = $property->images()->count();
+
+        $summary = array_filter([
+            'Listing: '.$property->title,
+            'Purpose: '.$property->purposeLabel(),
+            'Area: '.$property->location,
+            $property->bedroomsLabel() ? 'Bedrooms: '.$property->bedroomsLabel() : null,
+            $property->area_sqft ? 'Size: '.number_format($property->area_sqft).' sq ft' : null,
+            $property->priceLabel() ? 'Price: '.$property->priceLabel() : null,
+            $photos ? 'Photos: '.$photos : null,
+        ]);
+
+        $lines = [
+            "Hi {$firstName},",
+            '',
+            "Thank you for listing your property with ANB Real Estate. We've received your details.",
+            $next,
+            '',
+            'Your reference: '.$reference,
+            '',
+            'What you sent us:',
+            ...$summary,
+            '',
+            'If anything needs changing, just reply to this email and mention your reference.',
+            '',
+            'Kind regards,',
+            'ANB Real Estate',
+        ];
+
+        try {
+            Mail::raw(implode("\n", $lines), function ($m) use ($property, $reference) {
+                $m->to($property->owner_email, $property->owner_name)
+                    ->subject("We've received your property details ({$reference})");
+
+                // Replies from the owner go to the team inbox.
+                if ($replyTo = config('anb.notify_email')) {
+                    $m->replyTo($replyTo, 'ANB Real Estate');
+                }
+            });
+        } catch (\Throwable $e) {
+            report($e); // the submission is already saved; don't fail it over email
+        }
     }
 
     private function notifyAdmin(Property $property): void
@@ -107,7 +173,7 @@ class PropertySubmissionController extends Controller
             'Phone: '.($property->owner_phone ?: 'not given'),
             'Email: '.($property->owner_email ?: 'not given'),
             '',
-            'Reference: ANB-'.str_pad((string) $property->id, 5, '0', STR_PAD_LEFT),
+            'Reference: '.$this->reference($property),
             'You can find it in the admin panel under Properties > Requests.',
         ];
 
